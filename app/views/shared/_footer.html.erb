@@ -1,0 +1,35 @@
+<footer class="relative z-10 py-12 border-t border-border bg-background/50 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-muted-foreground text-sm">
+    <div class="mb-4 md:mb-0">
+      &copy; <%= Time.current.year %> VacationPlanner. Wszystkie prawa zastrzeżone.
+    </div>
+    <div class="flex gap-8">
+      <div class="space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-foreground">Firma</h3>
+        <ul class="space-y-2">
+          <li><%= link_to "O nas", about_path, class: "text-muted-foreground hover:text-foreground transition-colors" %></li>
+          <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Kariera</a></li>
+          <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-foreground">Wsparcie</h3>
+        <ul class="space-y-2">
+          <li><%= link_to "Kontakt", contact_path, class: "text-muted-foreground hover:text-foreground transition-colors" %></li>
+          <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors">FAQ</a></li>
+          <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Centrum Pomocy</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-foreground">Prawne</h3>
+        <ul class="space-y-2">
+          <li><%= link_to "Prywatność", privacy_path, class: "text-muted-foreground hover:text-foreground transition-colors" %></li>
+          <li><%= link_to "Regulamin", terms_path, class: "text-muted-foreground hover:text-foreground transition-colors" %></li>
+          <li><a href="#" class="text-muted-foreground hover:text-foreground transition-colors">Ciasteczka</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

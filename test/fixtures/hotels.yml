@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  address: MyString
+  price_per_night: 9.99
+  rating: 9.99
+  image_url: MyString
+  amenities: MyText
+  currency: MyString
+
+two:
+  name: MyString
+  address: MyString
+  price_per_night: 9.99
+  rating: 9.99
+  image_url: MyString
+  amenities: MyText
+  currency: MyString

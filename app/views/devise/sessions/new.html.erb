@@ -1,0 +1,55 @@
+<!-- Tab Switcher -->
+<div class="flex border-b border-white/10">
+  <button class="w-1/2 py-4 text-sm font-bold uppercase tracking-wider transition-all duration-300 bg-white/10 text-blue-400 border-b-2 border-blue-400 shadow-[inset_0_-2px_10px_rgba(59,130,246,0.2)]">
+    Logowanie
+  </button>
+  <%= link_to "Rejestracja", new_registration_path(resource_name), class: "w-1/2 py-4 text-center text-sm font-bold uppercase tracking-wider transition-all duration-300 text-gray-500 hover:text-gray-300 hover:bg-white/5" %>
+</div>
+
+<div class="p-8 pt-10">
+  <!-- Header -->
+  <div class="text-center mb-8">
+    <h2 class="text-2xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600 mb-3">
+      Witaj ponownie!
+    </h2>
+    <p class="text-gray-400 text-sm leading-relaxed">
+      Zaloguj się, aby kontynuować planowanie swojej wymarzonej podróży.
+    </p>
+  </div>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-5" }) do |f| %>
+    <!-- Email -->
+    <div>
+      <%= f.label :email, "Email", class: "block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 ml-1" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "twoj@email.com", class: "w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 focus:ring-2 focus:border-transparent focus:ring-blue-500/50 outline-none transition-all duration-300" %>
+    </div>
+
+    <!-- Password -->
+    <div>
+      <%= f.label :password, "Hasło", class: "block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 ml-1" %>
+      <%= f.password_field :password, autocomplete: "current-password", placeholder: "••••••••", class: "w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 focus:ring-2 focus:border-transparent focus:ring-blue-500/50 outline-none transition-all duration-300" %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <div class="flex items-center">
+        <%= f.check_box :remember_me, class: "w-4 h-4 rounded border-white/10 bg-black/30 text-blue-500 focus:ring-blue-500/20" %>
+        <%= f.label :remember_me, "Zapamiętaj mnie", class: "ml-2 text-sm text-gray-400" %>
+      </div>
+    <% end %>
+
+    <!-- Submit -->
+    <%= f.submit "Zaloguj się", class: "w-full py-4 font-bold rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-blue-500/25 cursor-pointer" %>
+  <% end %>
+
+  <!-- Footer Links -->
+  <div class="mt-8 text-center text-sm text-gray-400">
+    Nie masz jeszcze konta?
+    <%= link_to "Zarejestruj się teraz", new_registration_path(resource_name), class: "font-bold hover:underline transition-colors text-blue-400 hover:text-blue-300" %>
+    
+    <div class="mt-4">
+        <%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+            <%= link_to "Zapomniałeś hasła?", new_password_path(resource_name), class: "text-xs text-gray-500 hover:text-gray-300 transition-colors" %>
+        <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<div class="max-w-7xl mx-auto px-6 py-12">
+  <div class="mb-12 text-center md:text-left">
+    <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-indigo-600 mb-4 inline-block">
+      Odkryj Wyjątkowe Hotele
+    </h1>
+    <p class="text-muted-foreground text-lg max-w-2xl">
+      Znajdź idealne miejsce na swój kolejny wypoczynek. Od luksusowych kurortów po przytulne hostele.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <% @hotels.each do |hotel| %>
+      <%= link_to hotel_path(hotel), class: "group block bg-card text-card-foreground border border-border rounded-xl overflow-hidden hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 hover:-translate-y-1" do %>
+        <div class="relative h-64 overflow-hidden">
+          <img 
+            src="<%= hotel.image_url %>" 
+            alt="<%= hotel.name %>" 
+            class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+          >
+          <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="text-yellow-400"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <%= hotel.rating %>
+          </div>
+        </div>
+        
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors"><%= hotel.name %></h3>
+          <p class="text-muted-foreground text-sm mb-4 flex items-center gap-1">
+             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <%= hotel.address %>
+          </p>
+          
+          <div class="flex flex-wrap gap-2 mb-6">
+            <% (hotel.amenities || []).take(3).each do |amenity| %>
+              <span class="px-2 py-1 bg-secondary text-secondary-foreground text-xs rounded-md">
+                <%= amenity %>
+              </span>
+            <% end %>
+            <% if (hotel.amenities || []).size > 3 %>
+              <span class="px-2 py-1 bg-secondary text-secondary-foreground text-xs rounded-md">
+                +<%= hotel.amenities.size - 3 %>
+              </span>
+            <% end %>
+          </div>
+          
+          <div class="flex items-center justify-between border-t border-border pt-4 mt-auto">
+            <div>
+              <span class="text-2xl font-bold text-primary"><%= number_to_currency(hotel.price_per_night, unit: hotel.currency + " ", precision: 0) %></span>
+              <span class="text-xs text-muted-foreground">/ noc</span>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

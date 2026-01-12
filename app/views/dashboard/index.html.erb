@@ -1,0 +1,181 @@
+<div data-controller="modal" class="min-h-screen bg-background text-foreground font-sans relative overflow-hidden transition-colors duration-300">
+  <!-- TŁO -->
+  <div class="absolute inset-0 pointer-events-none fixed">
+    <div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-purple-900/40 rounded-full blur-[100px] animate-pulse dark:bg-purple-900/20"></div>
+    <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-900/30 rounded-full blur-[100px] animate-pulse delay-1000 dark:bg-blue-900/20"></div>
+    <div class="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-5 dark:opacity-10"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 py-10">
+    <!-- NAGŁÓWEK -->
+    <header class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+      <div>
+        <p class="text-muted-foreground text-sm uppercase tracking-wider mb-1">Główny Panel</p>
+        <h1 class="text-4xl font-bold">
+          Witaj, <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400"><%= current_user.email.split('@').first.capitalize %></span>! 👋
+        </h1>
+        <p class="text-muted-foreground mt-2">Przeglądaj swoje plany i inspiracje.</p>
+      </div>
+      <div class="flex gap-4 items-center">
+        <%= button_to destroy_user_session_path, method: :delete, class: "flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+          Wyloguj
+        <% end %>
+      </div>
+    </header>
+
+    <!-- STATYSTYKI -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <!-- Karta 1 -->
+      <div class="p-6 rounded-2xl bg-card border border-border backdrop-blur-lg hover:border-primary/50 transition-all cursor-default group shadow-sm">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-muted-foreground text-sm font-medium mb-1">Zaplanowane</p>
+            <h3 class="text-4xl font-bold text-foreground group-hover:text-blue-400 transition-colors">0</h3>
+          </div>
+          <div class="p-3 bg-blue-500/10 rounded-lg text-blue-500">
+             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" x2="8" y1="2" y2="18"/><line x1="16" x2="16" y1="6" y2="22"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karta 2 -->
+      <div class="p-6 rounded-2xl bg-card border border-border backdrop-blur-lg hover:border-primary/50 transition-all cursor-default group shadow-sm">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-muted-foreground text-sm font-medium mb-1">Ulubione</p>
+            <h3 class="text-2xl font-bold text-foreground group-hover:text-purple-400 transition-colors">Europa 🍕</h3>
+          </div>
+          <div class="p-3 bg-purple-500/10 rounded-lg text-purple-500">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karta 3 -->
+      <div class="p-6 rounded-2xl bg-card border border-border backdrop-blur-lg hover:border-primary/50 transition-all cursor-default group shadow-sm">
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-muted-foreground text-sm font-medium mb-1">Nadchodzące</p>
+            <h3 class="text-2xl font-bold text-foreground group-hover:text-green-400 transition-colors">Brak planów</h3>
+            <p class="text-xs text-muted-foreground mt-1">--</p>
+          </div>
+          <div class="p-3 bg-green-500/10 rounded-lg text-green-500">
+             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRID GŁÓWNY -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- LEWA STRONA (Akcje) -->
+      <div class="lg:col-span-2 space-y-6">
+        <h2 class="text-xl font-bold text-foreground mb-4 flex items-center gap-2">🚀 Szybkie Akcje</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Create Trip Button (Triggers Modal) -->
+          <button data-action="click->modal#open" class="group relative overflow-hidden rounded-2xl p-8 bg-gradient-to-br from-violet-600 to-indigo-600 hover:scale-[1.02] transition-all shadow-lg shadow-violet-500/20 text-left w-full">
+            <div class="relative z-10">
+              <div class="mb-4 bg-white/20 w-12 h-12 rounded-xl flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">Zaplanuj podróż</h3>
+              <p class="text-blue-100/80 text-sm">Stwórz nowy plan wycieczki.</p>
+            </div>
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          </button>
+
+          <!-- Link do Odkrywaj -->
+          <%= link_to hotels_path, class: "group relative overflow-hidden rounded-2xl p-8 bg-card border border-border hover:border-purple-500/50 hover:scale-[1.02] transition-all block shadow-sm" do %>
+            <div class="relative z-10">
+              <div class="mb-4 bg-purple-500/10 w-12 h-12 rounded-xl flex items-center justify-center">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-500"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8 14.1 19.9l-7.9-2.1 2.1-12.1z"/></svg>
+              </div>
+              <h3 class="text-2xl font-bold text-foreground mb-2">Odkrywaj</h3>
+              <p class="text-muted-foreground text-sm">Przeglądaj hotele i atrakcje.</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- PRAWA STRONA (Lista z Bazy) -->
+      <div class="lg:col-span-1">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold text-foreground">Moje Wycieczki</h2>
+        </div>
+
+        <div class="bg-card border border-border rounded-2xl backdrop-blur-md overflow-hidden max-h-[400px] overflow-y-auto shadow-sm">
+          <div class="divide-y divide-border">
+             <% if defined?(@trips) && @trips.any? %>
+               <% @trips.each do |trip| %>
+                 <%= link_to trip_path(trip), class: "block p-4 hover:bg-muted/50 transition-colors" do %>
+                   <div class="flex justify-between items-center">
+                     <div>
+                       <h4 class="font-bold text-foreground"><%= trip.destination %></h4>
+                       <p class="text-xs text-muted-foreground"><%= trip.start_date.strftime("%d.%m") %> - <%= trip.end_date.strftime("%d.%m.%Y") %></p>
+                     </div>
+                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-muted-foreground"><path d="m9 18 6-6-6-6"/></svg>
+                   </div>
+                 <% end %>
+               <% end %>
+             <% else %>
+               <p class="p-4 text-center text-muted-foreground">Brak zaplanowanych wycieczek.</p>
+             <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <dialog data-modal-target="dialog" class="backdrop:bg-black/50 backdrop:backdrop-blur-sm bg-transparent p-0 w-full max-w-md rounded-2xl shadow-2xl open:animate-in open:fade-in open:zoom-in-95 closed:animate-out closed:fade-out closed:zoom-out-95">
+    <div class="bg-card border border-border text-foreground p-6 rounded-2xl relative overflow-hidden">
+      <!-- Background Glow -->
+      <div class="absolute -top-20 -right-20 w-60 h-60 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h2 class="text-2xl font-bold">Nowa podróż 🌍</h2>
+          <p class="text-muted-foreground text-sm">Gdzie poniesie Cię tym razem?</p>
+        </div>
+        <button data-action="click->modal#close" class="p-2 hover:bg-muted rounded-full transition-colors text-muted-foreground">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <%= form_with model: Trip.new, local: true, class: "space-y-4" do |f| %>
+        <div class="space-y-2">
+          <%= f.label :destination, "Cel podróży", class: "text-sm font-medium" %>
+          <%= f.text_field :destination, placeholder: "np. Paryż, Francja", class: "w-full bg-secondary/50 border border-input rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 outline-none transition-all placeholder:text-muted-foreground", required: true %>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-2">
+             <%= f.label :start_date, "Od", class: "text-sm font-medium" %>
+             <%= f.date_field :start_date, class: "w-full bg-secondary/50 border border-input rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 outline-none transition-all dark:[color-scheme:dark]", required: true %>
+          </div>
+          <div class="space-y-2">
+             <%= f.label :end_date, "Do", class: "text-sm font-medium" %>
+             <%= f.date_field :end_date, class: "w-full bg-secondary/50 border border-input rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 outline-none transition-all dark:[color-scheme:dark]", required: true %>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <%= f.label :people_count, "Liczba osób", class: "text-sm font-medium" %>
+           <div class="relative">
+             <%= f.number_field :people_count, value: 1, min: 1, class: "w-full bg-secondary/50 border border-input rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/50 outline-none transition-all", required: true %>
+             <div class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none">
+               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+             </div>
+           </div>
+        </div>
+
+        <div class="pt-2">
+          <%= f.submit "Stwórz plan", class: "w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-violet-500/25 cursor-pointer" %>
+        </div>
+      <% end %>
+    </div>
+  </dialog>
+</div>

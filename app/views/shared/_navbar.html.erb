@@ -1,0 +1,47 @@
+<header class="fixed top-0 w-full z-50 transition-all duration-300">
+  <div class="mx-auto px-6 py-4 flex justify-between items-center backdrop-blur-md bg-white/5 dark:bg-black/20 border-b border-border shadow-sm">
+    <%= link_to root_path, class: "flex items-center gap-2 group" do %>
+      <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-2 rounded-lg group-hover:rotate-12 transition-transform shadow-lg shadow-blue-500/20">
+        <!-- SVG for Plane Icon in case helper fails or complex styling needed -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-white"><path d="M2 12h20"/><path d="M13 2l9 10-9 10"/><path d="M11 2L2 12l9 10"/></svg>
+      </div>
+      <h1 class="text-xl font-bold tracking-wide ml-2 group-hover:text-primary transition-colors">
+        Vacation<span class="text-primary">Planner</span>
+      </h1>
+    <% end %>
+
+    <nav class="flex items-center space-x-6 text-sm font-medium">
+      <!-- Hardcoded links for now per user request for "same functionality" -->
+      <!-- In real app, create controllers for these -->
+      <%= link_to hotels_path, class: "hidden md:flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors" do %>
+        <%= lucide_icon('compass', class: "w-4 h-4") rescue nil %>
+        Odkrywaj
+      <% end %>
+
+      <%= link_to about_path, class: "hidden md:flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors" do %>
+        <%= lucide_icon('info', class: "w-4 h-4") rescue nil %>
+        O nas
+      <% end %>
+
+      <!-- Theme Toggle -->
+      <%= render "shared/theme_toggle" %>
+
+      <% if user_signed_in? %>
+        <div class="flex items-center gap-4">
+          <%= link_to dashboard_path, class: "hidden md:flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors" do %>
+            <%= lucide_icon('layout-dashboard', class: "w-4 h-4") rescue nil %>
+            Panel
+          <% end %>
+          <%= button_to destroy_user_session_path, method: :delete, class: "flex items-center gap-2 text-muted-foreground hover:text-foreground text-xs uppercase tracking-wider transition-colors" do %>
+            <%= lucide_icon('log-out', class: "w-4 h-4") rescue nil %>
+            Wyloguj
+          <% end %>
+        </div>
+      <% else %>
+        <%= link_to new_user_session_path, class: "px-5 py-2.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-full border border-primary/10 transition-all hover:scale-105 backdrop-blur-sm" do %>
+          Dołącz
+        <% end %>
+      <% end %>
+    </nav>
+  </div>
+</header>
