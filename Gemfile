@@ -66,5 +66,5 @@ group :test do
 end
 
 gem "tailwindcss-rails", "~> 4.4"
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 gem "lucide-rails", "~> 0.7.3"
